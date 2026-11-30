@@ -1,0 +1,43 @@
+name: Mirror Paramount site
+
+on:
+  push:
+    branches:
+      - arena/2e3c4f28-website-pmn
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    if: "${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore') }}"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4
+
+      - name: Mirror site
+        run: python .github/scripts/mirror.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "site-mirror"
+          git config user.email "site-mirror@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: mirror paramount-draft.vercel.app"
+          git push

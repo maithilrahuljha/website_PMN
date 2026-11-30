@@ -1,0 +1,19 @@
+{
+  "source": "https://paramount-draft.vercel.app",
+  "pages": {
+    "/": "index.html",
+    "/courses": "courses/index.html",
+    "/about": "about/index.html",
+    "/contact": "contact/index.html",
+    "/blogs": "blogs/index.html",
+    "/updates": "updates/index.html",
+    "/eligibility": "eligibility/index.html"
+  },
+  "asset_count": 53,
+  "warnings": [
+    "asset failed https://paramount-draft.vercel.app/manifest.json: HTTP Error 404: Not Found",
+    "asset failed https://paramount-draft.vercel.app/site.webmanifest: HTTP Error 404: Not Found",
+    "asset failed https://paramount-draft.vercel.app/sitemap.xml: HTTP Error 404: Not Found",
+    "asset failed https://paramount-draft.vercel.app/robots.txt: HTTP Error 404: Not Found"
+  ]
+}
