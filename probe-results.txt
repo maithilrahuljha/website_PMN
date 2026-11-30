@@ -1,0 +1,4 @@
+404 27709  https://paramount-draft.vercel.app/OfficerBW.png
+400 84  https://paramount-draft.vercel.app/_next/image?url=%2FOfficerBW.png&w=640&q=75
+200 4742  https://paramount-draft.vercel.app/company/Great%20Eastern.webp
+200 119384  https://paramount-draft.vercel.app/Officer_BW.png
