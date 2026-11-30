@@ -19,5 +19,5 @@ jobs:
             "https://paramount-draft.vercel.app/Officer_BW.png"
           do
             code=$(curl -s -o /dev/null -w "%{http_code} %{size_download}" -L -A "Mozilla/5.0" "$u")
-            echo "$code  $u"
+            echo "::notice title=probe::$code  $u"
           done
