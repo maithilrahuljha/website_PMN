@@ -57,8 +57,12 @@ FILE_EXTS = {
 OPT_RE = re.compile(r"_next/image\?url=([^&\"'\s\\)]+)")
 STATIC_RE = re.compile(r"/_next/static/[A-Za-z0-9_.\-/%]+")
 PUBLIC_RE = re.compile(
-    r"['\"](/[A-Za-z0-9_.\-/%]+\.(?:png|jpe?g|webp|gif|svg|ico|woff2?|ttf|"
-    r"mp4|mp3|css|js|json|xml|txt|webmanifest))['\"]"
+    r"['\"](/[A-Za-z0-9_.\-/%]+\.(?:png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|"
+    r"eot|mp4|mp3|css|js|json|xml|txt|webmanifest))['\"]"
+)
+CSS_URL_RE = re.compile(
+    r"url\(\s*['\"]?([^'\"\s)]+\.(?:png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|"
+    r"eot))['\"]?\s*\)"
 )
 BUILD_ID_RE = re.compile(r'"buildId"\s*:\s*"([^"]+)"')
 
@@ -173,6 +177,8 @@ def scan_text(text: str, ref: str) -> None:
     for match in STATIC_RE.finditer(decoded):
         queue_asset(match.group(0), ref)
     for match in PUBLIC_RE.finditer(decoded):
+        queue_asset(match.group(1), ref)
+    for match in CSS_URL_RE.finditer(decoded):
         queue_asset(match.group(1), ref)
 
 
