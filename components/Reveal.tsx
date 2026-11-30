@@ -1,63 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import { EASE } from "@/lib/motion";
 
 /**
- * Scroll-reveal wrapper: fades/slides children into view once.
- * Respects prefers-reduced-motion and degrades to visible without JS/IO.
+ * Scroll reveal built on framer-motion: fades in and rises while entering
+ * the viewport (once, -80px margin — matching the live-site behavior).
+ * Sets data-visible when revealed so CSS accent-underline can trigger too.
+ *
+ * Accepts `delay` in ms (kept from the previous API).
  */
 export function Reveal({
   children,
   delay = 0,
   className = "",
   as = "div",
+  y = 30,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
   as?: "div" | "li";
+  y?: number;
 }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [shown, setShown] = useState(false);
+  const common = {
+    initial: { opacity: 0, y },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-80px" },
+    transition: { duration: 0.7, ease: EASE, delay: delay / 1000 },
+    onViewportEnter: () => setShown(true),
+    className: `reveal-el ${className}`,
+    "data-visible": shown ? "true" : undefined,
+  } as const;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      // Ancient browsers: reveal immediately via direct class add (no setState in effect).
-      el.classList.add("is-visible");
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // CSS media query already forces .reveal visible; nothing to do.
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const cls = `reveal ${visible ? "is-visible" : ""} ${className}`;
-  const style = { transitionDelay: `${delay}ms` };
-
-  if (as === "li") {
-    return (
-      <li ref={ref as React.Ref<HTMLLIElement>} className={cls} style={style}>
-        {children}
-      </li>
-    );
-  }
-  return (
-    <div ref={ref} className={cls} style={style}>
-      {children}
-    </div>
-  );
+  return as === "li" ? <motion.li {...common}>{children}</motion.li> : <motion.div {...common}>{children}</motion.div>;
 }

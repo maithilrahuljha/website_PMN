@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { MotionConfig } from "framer-motion";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { PageTransition } from "@/components/PageTransition";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackToTop } from "@/components/BackToTop";
 import { SITE_NAME, SITE_URL, CHECKOUT_URL, EMAIL } from "@/lib/site";
@@ -132,13 +132,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
         />
-        <ScrollProgress />
-        <Header checkoutUrl={CHECKOUT_URL} />
-        <PageTransition>
+        <MotionConfig reducedMotion="user">
+          <ScrollProgress />
+          <Header checkoutUrl={CHECKOUT_URL} />
           <main className="flex-1">{children}</main>
-        </PageTransition>
-        <Footer />
-        <BackToTop />
+          <Footer />
+          <BackToTop />
+        </MotionConfig>
       </body>
     </html>
   );

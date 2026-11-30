@@ -9,6 +9,8 @@ import {
 } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
+import { Chip } from "@/components/SectionHeading";
+import { CardSpotlight } from "@/components/CardSpotlight";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -43,14 +45,16 @@ export default function ContactPage() {
     <>
       <section className="border-b border-slate-200 bg-slate-50/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Get in Touch</p>
-          <h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight text-navy sm:text-5xl">
-            Speak With a Maritime Counselor
-          </h1>
-          <p className="mt-4 max-w-2xl text-slate-600">
-            Have questions about IMU-CET, DNS company sponsorships, or DG Shipping eyesight &amp; medical
-            norms? Reach out directly to our maritime counselors.
-          </p>
+          <Reveal>
+            <Chip>Get in Touch</Chip>
+            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight text-navy sm:text-5xl">
+              Speak With a <span className="text-gold-gradient">Maritime Counselor</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-slate-600">
+              Have questions about IMU-CET, DNS company sponsorships, or DG Shipping eyesight &amp; medical
+              norms? Reach out directly to our maritime counselors.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -67,7 +71,7 @@ export default function ContactPage() {
             <ul className="mt-6 space-y-4">
               {CHANNELS.map((channel, i) => (
                 <Reveal key={channel.label} as="li" delay={i * 80}>
-                <div className="rounded-xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm">
+                <CardSpotlight className="rounded-xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm">
                   <p className="text-[10px] font-black uppercase tracking-widest text-gold">
                     {channel.label}
                   </p>
@@ -78,22 +82,22 @@ export default function ContactPage() {
                   >
                     {channel.value}
                   </a>
-                </div>
+                </CardSpotlight>
                 </Reveal>
               ))}
               <Reveal as="li" delay={CHANNELS.length * 80}>
-                <div className="rounded-xl border border-slate-200 p-5">
+                <CardSpotlight className="rounded-xl border border-slate-200 p-5">
                   <p className="text-[10px] font-black uppercase tracking-widest text-gold">Main Campus</p>
                   <p className="mt-1 text-sm font-semibold leading-relaxed text-navy">{ADDRESS}</p>
-                </div>
+                </CardSpotlight>
               </Reveal>
               <Reveal as="li" delay={(CHANNELS.length + 1) * 80}>
-                <div className="rounded-xl border border-slate-200 p-5">
+                <CardSpotlight className="rounded-xl border border-slate-200 p-5">
                   <p className="text-[10px] font-black uppercase tracking-widest text-gold">
                     Counseling Hours
                   </p>
                   <p className="mt-1 text-sm font-semibold text-navy">{HOURS}</p>
-                </div>
+                </CardSpotlight>
               </Reveal>
             </ul>
 

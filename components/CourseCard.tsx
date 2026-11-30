@@ -1,9 +1,11 @@
 import type { Program } from "@/lib/content";
 import { EnrollButton } from "./EnrollButton";
+import { CardSpotlight } from "./CardSpotlight";
 
 export function CourseCard({ program }: { program: Program }) {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
+    <CardSpotlight className="h-full rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
+      <article className="flex h-full flex-col p-6">
       <span className="mb-3 w-fit rounded-full bg-navy px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gold">
         {program.badge}
       </span>
@@ -35,6 +37,7 @@ export function CourseCard({ program }: { program: Program }) {
       <div className="mt-6">
         <EnrollButton className="w-full" />
       </div>
-    </article>
+      </article>
+    </CardSpotlight>
   );
 }

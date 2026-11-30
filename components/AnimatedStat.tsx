@@ -1,24 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView, useMotionValue, useSpring } from "framer-motion";
 
-/** Parse "95%", "1000+", "4.9/5", "50,000+", "8+ Yrs" into count-up parts. */
-function parseValue(value: string) {
-  const match = /^([\d,]+(?:\.\d+)?)(.*)$/.exec(value);
-  if (!match) return null;
-  const raw = match[1];
-  return {
-    target: parseFloat(raw.replace(/,/g, "")),
-    decimals: (raw.split(".")[1] ?? "").length,
-    grouped: raw.includes(","),
-    suffix: match[2],
-  };
+/** Parse "95%", "1000+", "4.9/5", "50,000+" into count-up parts. */
+function parseValue(value: string): {
+  target: number;
+  prefix: string;
+  suffix: string;
+  decimals: number;
+  grouped: boolean;
+} | null {
+  const m = value.match(/^([^\d-]*)(-?[\d.,]+)(.*)$/);
+  if (!m) return null;
+  const [, prefix, num, suffix] = m;
+  const grouped = num.includes(",");
+  const clean = num.replace(/,/g, "");
+  const decimals = clean.includes(".") ? clean.split(".")[1].length : 0;
+  const target = Number(clean);
+  if (Number.isNaN(target)) return null;
+  return { target, prefix, suffix, decimals, grouped };
 }
 
 /**
- * Stat number that counts up when scrolled into view.
- * SSR renders the final value (good for no-JS); motion-aware users see the
- * count-up animation once the element enters the viewport.
+ * Stat number that springs up when scrolled into view — the live site's
+ * spring-physics counter (stiffness 55, damping 16). SSR renders the final
+ * value (good for no-JS/SEO); once the element enters the viewport the
+ * spring rolls it up from 0 to the target.
  */
 export function AnimatedStat({
   value,
@@ -32,49 +40,49 @@ export function AnimatedStat({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [display, setDisplay] = useState(value);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
 
+  const parsed = parseValue(value);
+
+  const motionVal = useMotionValue(0);
+  const spring = useSpring(motionVal, {
+    stiffness: 55,
+    damping: 16,
+    restDelta: parsed && parsed.decimals ? 0.01 : 0.5,
+  });
+  const [display, setDisplay] = useState(value);
+  const startedRef = useRef(false);
+
+  const format = (v: number): string => {
+    if (!parsed) return value;
+    let text = v.toFixed(parsed.decimals);
+    if (parsed.grouped) {
+      const [int, frac] = text.split(".");
+      text = Number(int).toLocaleString("en-US") + (frac ? `.${frac}` : "");
+    }
+    return `${parsed.prefix}${text}${parsed.suffix}`;
+  };
+
+  // Begin the count-up the first time the stat enters the viewport.
   useEffect(() => {
-    const el = ref.current;
-    const parsed = parseValue(value);
-    if (!el || !parsed) return;
+    if (!inView || !parsed || startedRef.current) return;
     if (
-      typeof IntersectionObserver === "undefined" ||
+      typeof window === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       return;
     }
+    startedRef.current = true;
+    motionVal.set(parsed.target);
+  }, [inView, parsed, motionVal]);
 
-    let raf = 0;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        setDisplay(`0${parsed.suffix}`);
-        const start = performance.now();
-        const duration = 1500;
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          const current = parsed.target * eased;
-          let text = current.toFixed(parsed.decimals);
-          if (parsed.grouped) {
-            const [int, frac] = text.split(".");
-            text = Number(int).toLocaleString("en-US") + (frac ? `.${frac}` : "");
-          }
-          setDisplay(t === 1 ? value : `${text}${parsed.suffix}`);
-          if (t < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
+  useEffect(() => {
+    if (!parsed) return;
+    return spring.on("change", (v) => {
+      if (startedRef.current) setDisplay(format(v));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spring, parsed]);
 
   const numCls = tone === "light" ? "text-gold" : "text-navy";
   const labelCls = tone === "light" ? "text-slate-300" : "text-slate-500";

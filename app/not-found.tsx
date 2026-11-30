@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <section className="flex min-h-[50vh] items-center justify-center px-4 py-20 text-center">
       <div>
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">404</p>
+        <span className="inline-block rounded-full border border-gold/40 px-3 py-1 text-xs font-black uppercase tracking-[0.2em] text-gold">404</span>
         <h1 className="mt-3 text-3xl font-black tracking-tight text-navy sm:text-4xl">
           This route is off the chart
         </h1>
