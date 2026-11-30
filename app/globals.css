@@ -33,19 +33,9 @@ body {
 
 /* ---------- Motion layer ---------- */
 
-/* Scroll reveal: fade + rise once, then stay put */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* Scroll reveal is now framer-motion driven (components/Reveal.tsx).
+   `.reveal-el[data-visible="true"]` marks revealed wrappers for CSS extras
+   like the accent underline. */
 
 /* Infinite marquee (logos, chips) */
 .marquee {
@@ -102,48 +92,11 @@ body {
   animation: pulse-dot 1.6s ease-in-out infinite;
 }
 
-/* Slow ken-burns zoom for hero portrait on load */
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-.animate-hero-in {
-  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Staggered hero text lines */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-rise {
-  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 /* Respect reduced-motion: kill all of the above */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .marquee-track,
   .animate-float,
-  .animate-dot,
-  .animate-hero-in,
-  .animate-rise {
+  .animate-dot {
     animation: none !important;
   }
 }
@@ -154,21 +107,6 @@ body {
 }
 
 /* ---------- Animation layer v2 ---------- */
-
-/* Route change fade */
-@keyframes page-fade {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-page-fade {
-  animation: page-fade 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
 
 /* CTA shimmer sweep */
 .btn-shimmer {
@@ -193,7 +131,7 @@ body {
   left: 130%;
 }
 
-/* Heading accent line draws in when its .reveal becomes visible */
+/* Heading accent line draws in when its Reveal wrapper becomes visible */
 .accent-underline {
   position: relative;
 }
@@ -210,7 +148,7 @@ body {
   transform-origin: left;
   transition: transform 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.is-visible .accent-underline::after {
+.reveal-el[data-visible="true"] .accent-underline::after {
   transform: scaleX(1);
 }
 
@@ -255,13 +193,40 @@ body {
   animation: gradient-pan 14s ease infinite;
 }
 
+/* ---------- Live-site signature styles ---------- */
+
+/* Gold gradient heading highlight (linear-gradient + background-clip) */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #e8b84b 0%, #c9922a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold gradient primary button (live-site CTA style) */
+.gold-gradient {
+  background: linear-gradient(135deg, #e8b84b 0%, #c9922a 100%);
+}
+
+/* Animated gold dot texture shown inside the CardSpotlight mask */
+.spotlight-dots {
+  background-image: radial-gradient(rgba(232, 184, 75, 0.55) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  animation: dots-drift 6s linear infinite;
+}
+@keyframes dots-drift {
+  to {
+    background-position: 14px 14px;
+  }
+}
+
 /* Reduced-motion: kill v2 animations too */
 @media (prefers-reduced-motion: reduce) {
-  .animate-page-fade,
   .btn-shimmer::after,
   .spin-slow,
   .animate-pop,
-  .bg-pan {
+  .bg-pan,
+  .spotlight-dots {
     animation: none !important;
   }
   .btn-shimmer::after {

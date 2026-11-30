@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CourseCard } from "@/components/CourseCard";
 import { EnrollButton } from "@/components/EnrollButton";
+import { Chip } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { COURSE_DETAILS, PROGRAMS } from "@/lib/content";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -38,16 +39,16 @@ export default function CoursesPage() {
       />
       <section className="border-b border-slate-200 bg-slate-50/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">
-            Maritime Training Programs
-          </p>
-          <h1 className="mt-2 max-w-2xl text-3xl font-black tracking-tight text-navy sm:text-5xl">
-            Courses We Offer
-          </h1>
-          <p className="mt-4 max-w-2xl text-slate-600">
-            From Class 10th GP Rating to Captain-level sponsorship preparation — every program is taught
-            by serving and former merchant navy officers.
-          </p>
+          <Reveal>
+            <Chip>Maritime Training Programs</Chip>
+            <h1 className="mt-4 max-w-2xl text-3xl font-black tracking-tight text-navy sm:text-5xl">
+              Courses We <span className="text-gold-gradient">Offer</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-slate-600">
+              From Class 10th GP Rating to Captain-level sponsorship preparation — every program is taught
+              by serving and former merchant navy officers.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -69,7 +70,7 @@ export default function CoursesPage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="accent-underline inline-block text-2xl font-black tracking-tight text-navy sm:text-3xl">
-              Detailed Program Roadmaps
+              Detailed Program <span className="text-gold-gradient">Roadmaps</span>
             </h2>
           </Reveal>
 

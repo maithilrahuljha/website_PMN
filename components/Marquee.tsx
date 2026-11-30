@@ -7,15 +7,17 @@ import type { ReactNode } from "react";
 export function Marquee({
   children,
   duration = 40,
+  gap = 32,
   className = "",
 }: {
   children: ReactNode;
   duration?: number;
+  gap?: number;
   className?: string;
 }) {
   return (
     <div className={`marquee relative overflow-hidden ${className}`}>
-      <div className="marquee-track" style={{ animationDuration: `${duration}s` }}>
+      <div className="marquee-track" style={{ animationDuration: `${duration}s`, gap: `${gap}px` }}>
         <div className="flex shrink-0 items-center">{children}</div>
         <div className="flex shrink-0 items-center" aria-hidden="true">
           {children}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { EnrollButton } from "@/components/EnrollButton";
 import { Reveal } from "@/components/Reveal";
 import { AnimatedStat } from "@/components/AnimatedStat";
+import { Chip } from "@/components/SectionHeading";
+import { CardSpotlight } from "@/components/CardSpotlight";
 import { CO_FOUNDERS, FOUNDER, LADDER, STATS } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -17,37 +19,41 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="border-b border-slate-200 bg-slate-50/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">About Us</p>
-          <h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight text-navy sm:text-5xl">
-            India&apos;s No.1 Merchant Navy Community
-          </h1>
-          <p className="mt-4 max-w-2xl text-slate-600">
-            We are here to help aspiring seafarers take their first confident steps towards a career at
-            sea.
-          </p>
+          <Reveal>
+            <Chip>About Us</Chip>
+            <h1 className="mt-4 max-w-3xl text-3xl font-black tracking-tight text-navy sm:text-5xl">
+              India&apos;s <span className="text-gold-gradient">No.1</span> Merchant Navy Community
+            </h1>
+            <p className="mt-4 max-w-2xl text-slate-600">
+              We are here to help aspiring seafarers take their first confident steps towards a career at
+              sea.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* Ladder of command */}
       <section>
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Our Goal</p>
-          <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
-            The Ladder of Command
-          </h2>
-          <p className="mt-2 text-slate-600">To see you reach the peak.</p>
+          <Reveal>
+            <Chip>Our Goal</Chip>
+            <h2 className="accent-underline mt-4 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+              The Ladder of <span className="text-gold-gradient">Command</span>
+            </h2>
+            <p className="mt-3 text-slate-600">To see you reach the peak.</p>
+          </Reveal>
 
           <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {LADDER.map((rung, i) => (
               <Reveal key={rung.level} as="li" delay={i * 90} className="h-full">
-                <div className="relative h-full rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-sm">
+                <CardSpotlight className="relative h-full rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-sm">
                 <span className="text-xs font-black tracking-widest text-gold">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 text-base font-extrabold leading-snug text-ink">{rung.level}</h3>
                 <p className="mt-1 text-sm font-semibold text-navy">{rung.role}</p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-500">{rung.detail}</p>
-                </div>
+                </CardSpotlight>
               </Reveal>
             ))}
           </ol>
@@ -65,10 +71,12 @@ export default function AboutPage() {
             loading="lazy"
           />
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Our Mission</p>
-            <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
-              What We Believe In
-            </h2>
+            <Reveal>
+              <Chip>Our Mission</Chip>
+              <h2 className="accent-underline mt-4 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+                What We <span className="text-gold-gradient">Believe In</span>
+              </h2>
+            </Reveal>
             <blockquote className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
               {FOUNDER.quote}
             </blockquote>
@@ -94,12 +102,12 @@ export default function AboutPage() {
       {/* Co-founders */}
       <section>
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">
-            Leadership &amp; Mentorship
-          </p>
-          <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
-            Meet Our Co-Founders
-          </h2>
+          <Reveal>
+            <Chip>Leadership &amp; Mentorship</Chip>
+            <h2 className="accent-underline mt-4 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+              Meet Our <span className="text-gold-gradient">Co-Founders</span>
+            </h2>
+          </Reveal>
           <p className="mt-3 max-w-2xl text-slate-600">
             Experienced sailing officers putting student growth, discipline, and ethics at the heart of
             everything we do.
@@ -108,7 +116,7 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {CO_FOUNDERS.map((person, i) => (
               <Reveal key={person.name} delay={i * 120}>
-              <figure className="h-full rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-sm">
+              <CardSpotlight className="h-full rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-sm">
                 <div className="flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -128,7 +136,7 @@ export default function AboutPage() {
                 <blockquote className="mt-4 border-t border-slate-100 pt-4 text-sm leading-relaxed text-slate-600">
                   &ldquo;{person.quote}&rdquo;
                 </blockquote>
-              </figure>
+              </CardSpotlight>
               </Reveal>
             ))}
           </div>

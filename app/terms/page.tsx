@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-      <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Legal</p>
+      <span className="inline-block rounded-full border border-gold/40 px-3 py-1 text-xs font-black uppercase tracking-[0.2em] text-gold">Legal</span>
       <h1 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
         Terms of Service
       </h1>

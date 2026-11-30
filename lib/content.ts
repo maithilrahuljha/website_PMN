@@ -223,6 +223,18 @@ export const HERO_CHIPS = [
   "50+ Full-Length CBT Tests",
 ];
 
+/** Emoji items for the gold ticker band under the hero (live-site style). */
+export const TICKER_ITEMS = [
+  "⚓ IMU-CET Specialists",
+  "🚢 DNS & Marine Engineering",
+  "✦ 95% Success Rate",
+  "✦ 1,000+ Cadets Placed",
+  "🧭 Live & Recorded Classes",
+  "🌊 Full Mock Test Series",
+  "⚓ GP Rating Prep",
+  "✦ 50,000+ Mock Tests",
+];
+
 /** Detailed course tracks shown on /courses. */
 export const COURSE_DETAILS = [
   {

@@ -103,11 +103,31 @@ Vercel → Project → Settings → Domains), custom domains can be added there.
 
 ## Animation layer
 
-- Route-change page fade (`PageTransition`, keyed by pathname)
-- Top scroll-progress bar (`ScrollProgress`)
-- Back-to-top button, pops in after 480px (`BackToTop`)
-- CTA shimmer sweep on all primary buttons (`.btn-shimmer`)
-- Section headings: gold underline draws in on scroll (`.accent-underline` + `Reveal`)
-- Slow rotating compass ring in hero; gradient pan on navy stat/CTA bands
-- Existing: hero stagger, marquees, scroll reveals, count-up stats, animated FAQ,
-  header shadow, card hovers — all disabled under `prefers-reduced-motion`
+Motion system ported from the live site (`paramountmerchantnavy.com`) — built on
+**framer-motion** with the shared easing `EASE [0.22, 1, 0.36, 1]` (`lib/motion.ts`):
+
+- **Page transitions** — `app/template.tsx` fades + slides every route change in
+  (0.6s); re-animates on navigation because templates re-mount per route
+- **Variants** — `FADE_UP` (y:44), `FADE_LEFT/RIGHT` (x:±60), `SCALE_IN`
+  (0.86→1), `STAGGER` (0.13s between children) — used by the hero entrance and
+  section headers
+- **Scroll reveals** — `Reveal` uses framer-motion `whileInView` (once,
+  -80px margin); delays in ms
+- **Spring counters** — `AnimatedStat` springs up on view (stiffness 55,
+  damping 16), SSR still renders the final value
+- **Gold gradient headings** — `.text-gold-gradient` (`#E8B84B → #c9922a`,
+  background-clip:text) on highlighted words + `Chip` pills above section
+  headings via `SectionHeading` (staggered chip → heading → subtitle)
+- **Gold emoji ticker band** — `TickerBand`, full-width `#E8B84B` strip,
+  32s linear marquee under the hero
+- **CardSpotlight** — mouse-following radial gold glow + animated dot texture
+  on cards (course cards, star cadets, ladder rungs, co-founders, channels)
+- **Logo carousel** — 40s CSS marquee, pauses on hover, edge fades, logos
+  scale 1.1 on hover
+- **Hero details** — giant ⚓ watermark, gold-gradient primary CTA
+  (`EnrollButton variant="gold"`), scale-in stats
+- Still present: top scroll-progress bar, back-to-top (pops in after 480px),
+  CTA shimmer sweep, accent underlines, rotating compass ring, navy band
+  gradient pan, animated FAQ, header scroll shadow
+- Everything respects `prefers-reduced-motion` (CSS kill-switch +
+  `MotionConfig reducedMotion="user"`)
