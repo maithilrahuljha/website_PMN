@@ -1,8 +1,7 @@
 /** Site-wide constants. Public info only — no secrets ever live here. */
 
 /** All course purchases redirect to the client's existing payment gateway. */
-export const CHECKOUT_URL =
-  "https://paramountmerchantnavy.akamai.net.in/new-courses/17-paramount-marine-echo-batch-imucet-2027-sponsorship";
+export const CHECKOUT_URL = "https://paramountmerchantnavy.akamai.net.in/new-courses";
 
 export const PHONE_DISPLAY = "+91 98290 12345 / 46";
 export const PHONE_HREF = "tel:+919829012345";

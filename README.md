@@ -38,7 +38,7 @@ Every course purchase CTA (`EnrollNow`, `EnrollButton`, footer consultation butt
 **existing** payment gateway — no payment logic lives in this repo:
 
 ```
-https://paramountmerchantnavy.akamai.net.in/new-courses/17-paramount-marine-echo-batch-imucet-2027-sponsorship
+https://paramountmerchantnavy.akamai.net.in/new-courses
 ```
 
 Defined once in `lib/site.ts` as `CHECKOUT_URL`.

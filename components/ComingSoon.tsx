@@ -14,7 +14,7 @@ export function ComingSoon({ title, subtitle, quote, author, eta }: Props) {
     <section className="flex items-center justify-center px-4 py-20 sm:px-6 lg:px-8">
       <div className="w-full max-w-2xl text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-[11px] font-black uppercase tracking-widest text-slate-500">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
+          <span className="animate-dot h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
           Currently Charting This Course
         </span>
 

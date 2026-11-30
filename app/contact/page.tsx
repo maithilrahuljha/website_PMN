@@ -8,6 +8,7 @@ import {
   WHATSAPP_URL,
 } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -63,8 +64,9 @@ export default function ContactPage() {
             </p>
 
             <ul className="mt-6 space-y-4">
-              {CHANNELS.map((channel) => (
-                <li key={channel.label} className="rounded-xl border border-slate-200 p-5">
+              {CHANNELS.map((channel, i) => (
+                <Reveal key={channel.label} as="li" delay={i * 80}>
+                <div className="rounded-xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm">
                   <p className="text-[10px] font-black uppercase tracking-widest text-gold">
                     {channel.label}
                   </p>
@@ -75,18 +77,23 @@ export default function ContactPage() {
                   >
                     {channel.value}
                   </a>
-                </li>
+                </div>
+                </Reveal>
               ))}
-              <li className="rounded-xl border border-slate-200 p-5">
-                <p className="text-[10px] font-black uppercase tracking-widest text-gold">Main Campus</p>
-                <p className="mt-1 text-sm font-semibold leading-relaxed text-navy">{ADDRESS}</p>
-              </li>
-              <li className="rounded-xl border border-slate-200 p-5">
-                <p className="text-[10px] font-black uppercase tracking-widest text-gold">
-                  Counseling Hours
-                </p>
-                <p className="mt-1 text-sm font-semibold text-navy">{HOURS}</p>
-              </li>
+              <Reveal as="li" delay={CHANNELS.length * 80}>
+                <div className="rounded-xl border border-slate-200 p-5">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-gold">Main Campus</p>
+                  <p className="mt-1 text-sm font-semibold leading-relaxed text-navy">{ADDRESS}</p>
+                </div>
+              </Reveal>
+              <Reveal as="li" delay={(CHANNELS.length + 1) * 80}>
+                <div className="rounded-xl border border-slate-200 p-5">
+                  <p className="text-[10px] font-black uppercase tracking-widest text-gold">
+                    Counseling Hours
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-navy">{HOURS}</p>
+                </div>
+              </Reveal>
             </ul>
 
             <p className="mt-5 rounded-lg bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-600">
@@ -95,7 +102,8 @@ export default function ContactPage() {
           </div>
 
           {/* Form → WhatsApp handoff, nothing stored */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <Reveal delay={150} className="h-full">
+          <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
             <h2 className="text-xl font-extrabold text-ink">Book Your Free 1-on-1 Counseling Call</h2>
             <p className="mt-1 text-sm text-slate-600">
               Fill in your details and continue on WhatsApp — our admissions desk replies within 15
@@ -108,6 +116,7 @@ export default function ContactPage() {
               <ContactForm />
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </>
