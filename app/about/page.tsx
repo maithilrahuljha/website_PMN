@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { EnrollButton } from "@/components/EnrollButton";
+import { Reveal } from "@/components/Reveal";
+import { AnimatedStat } from "@/components/AnimatedStat";
 import { CO_FOUNDERS, FOUNDER, LADDER, STATS } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -36,14 +38,16 @@ export default function AboutPage() {
 
           <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {LADDER.map((rung, i) => (
-              <li key={rung.level} className="relative rounded-2xl border border-slate-200 bg-white p-5">
+              <Reveal key={rung.level} as="li" delay={i * 90} className="h-full">
+                <div className="relative h-full rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-sm">
                 <span className="text-xs font-black tracking-widest text-gold">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 text-base font-extrabold leading-snug text-ink">{rung.level}</h3>
                 <p className="mt-1 text-sm font-semibold text-navy">{rung.role}</p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-500">{rung.detail}</p>
-              </li>
+                </div>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -78,11 +82,10 @@ export default function AboutPage() {
       {/* Stats */}
       <section className="bg-navy text-white" aria-label="Track record">
         <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-4 py-12 sm:px-6 lg:px-8">
-          {STATS.slice(0, 3).map((s) => (
-            <div key={s.label} className="text-center">
-              <p className="text-3xl font-black text-gold sm:text-4xl">{s.value}</p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-slate-300">{s.label}</p>
-            </div>
+          {STATS.slice(0, 3).map((s, i) => (
+            <Reveal key={s.label} delay={i * 100} className="text-center">
+              <AnimatedStat value={s.value} label={s.label} />
+            </Reveal>
           ))}
         </div>
       </section>
@@ -102,8 +105,9 @@ export default function AboutPage() {
           </p>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {CO_FOUNDERS.map((person) => (
-              <figure key={person.name} className="rounded-2xl border border-slate-200 bg-white p-6">
+            {CO_FOUNDERS.map((person, i) => (
+              <Reveal key={person.name} delay={i * 120}>
+              <figure className="h-full rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-sm">
                 <div className="flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -124,6 +128,7 @@ export default function AboutPage() {
                   &ldquo;{person.quote}&rdquo;
                 </blockquote>
               </figure>
+              </Reveal>
             ))}
           </div>
 

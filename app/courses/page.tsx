@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CourseCard } from "@/components/CourseCard";
 import { EnrollButton } from "@/components/EnrollButton";
+import { Reveal } from "@/components/Reveal";
 import { COURSE_DETAILS, PROGRAMS } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -31,8 +32,10 @@ export default function CoursesPage() {
       <section>
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PROGRAMS.map((program) => (
-              <CourseCard key={program.id} program={program} />
+            {PROGRAMS.map((program, i) => (
+              <Reveal key={program.id} delay={(i % 3) * 90} className="h-full">
+                <CourseCard program={program} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -41,15 +44,17 @@ export default function CoursesPage() {
       {/* Detailed tracks */}
       <section className="section-rule bg-slate-50/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-black tracking-tight text-navy sm:text-3xl">
-            Detailed Program Roadmaps
-          </h2>
+          <Reveal>
+            <h2 className="text-2xl font-black tracking-tight text-navy sm:text-3xl">
+              Detailed Program Roadmaps
+            </h2>
+          </Reveal>
 
           <div className="mt-8 space-y-6">
-            {COURSE_DETAILS.map((course) => (
+            {COURSE_DETAILS.map((course, i) => (
+              <Reveal key={course.id} delay={(i % 2) * 100}>
               <article
-                key={course.id}
-                className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+                className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-sm sm:p-8"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
@@ -114,6 +119,7 @@ export default function CoursesPage() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         </div>

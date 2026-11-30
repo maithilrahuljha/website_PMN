@@ -3,7 +3,7 @@ import { EnrollButton } from "./EnrollButton";
 
 export function CourseCard({ program }: { program: Program }) {
   return (
-    <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-slate-300 hover:shadow-sm">
+    <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
       <span className="mb-3 w-fit rounded-full bg-navy px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gold">
         {program.badge}
       </span>
