@@ -76,3 +76,38 @@ legacy/         # archived static mirror of the original paramount-draft site
 The repo is connected to Vercel for git deployments. After DNS is pointed at Vercel
 (apex `A 76.76.21.21`, `www CNAME cname.vercel-dns.com` — confirm exact values in
 Vercel → Project → Settings → Domains), custom domains can be added there.
+
+## SEO & GEO (search + LLM crawlers)
+
+**Classic SEO**
+
+- Per-page `<title>`, meta description, **canonical** URLs, Open Graph + Twitter card
+  (`og-cover.png` generated for shares), `keywords`, large-image robots rules
+- **JSON-LD structured data**: `EducationalOrganization` + `WebSite` + `FAQPage` site-wide;
+  `ItemList` of `Course` entries on `/courses`
+- `app/sitemap.xml` (priorities + change frequency), `app/robots.txt`, `app/manifest.webmanifest`
+  (PWA manifest with `app-icon.png`)
+
+**GEO (Generative Engine Optimization)**
+
+- `/llms.txt` — [llmstxt.org](https://llmstxt.org) summary: org facts, all six courses,
+  page map, full FAQ answers — what an LLM needs to answer "which course / eligibility /
+  sponsorship?" questions about this institute
+- `/llms-full.txt` — complete plain-text dump of all site content (courses, bios, placements,
+  FAQ) for crawlers that ingest whole pages
+- Both linked from `<link rel="alternate" type="text/plain">` in the head
+- `robots.txt` **explicitly allows** GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
+  Google-Extended, CCBot, Bytespider, Meta-ExternalAgent, Applebot-Extended, etc.
+- Semantic HTML (`article`, `figure`, `section`, headings hierarchy) + FAQPage schema means
+  answer engines get the same facts as search engines
+
+## Animation layer
+
+- Route-change page fade (`PageTransition`, keyed by pathname)
+- Top scroll-progress bar (`ScrollProgress`)
+- Back-to-top button, pops in after 480px (`BackToTop`)
+- CTA shimmer sweep on all primary buttons (`.btn-shimmer`)
+- Section headings: gold underline draws in on scroll (`.accent-underline` + `Reveal`)
+- Slow rotating compass ring in hero; gradient pan on navy stat/CTA bands
+- Existing: hero stagger, marquees, scroll reveals, count-up stats, animated FAQ,
+  header shadow, card hovers — all disabled under `prefers-reduced-motion`

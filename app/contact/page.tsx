@@ -12,6 +12,7 @@ import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact",
+  alternates: { canonical: "/contact" },
   description:
     "Speak with a Paramount maritime counselor — admissions helpline, WhatsApp desk, email, Jaipur campus address, and a free 1-on-1 counseling request.",
 };

@@ -54,7 +54,7 @@ export function Header({ checkoutUrl }: { checkoutUrl: string }) {
           })}
           <a
             href={checkoutUrl}
-            className="rounded-full bg-navy px-5 py-2 text-sm font-bold text-white transition hover:bg-navy-800"
+            className="btn-shimmer rounded-full bg-navy px-5 py-2 text-sm font-bold text-white transition hover:bg-navy-800"
           >
             Enroll Now
           </a>
@@ -91,7 +91,7 @@ export function Header({ checkoutUrl }: { checkoutUrl: string }) {
             <li>
               <a
                 href={checkoutUrl}
-                className="mt-1 block rounded-full bg-navy px-5 py-2.5 text-center text-sm font-bold text-white"
+                className="btn-shimmer mt-1 block rounded-full bg-navy px-5 py-2.5 text-center text-sm font-bold text-white"
                 onClick={() => setOpen(false)}
               >
                 Enroll Now

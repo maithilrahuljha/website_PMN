@@ -4,6 +4,7 @@ import { CHECKOUT_URL, EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
+  alternates: { canonical: "/terms" },
   description: "Terms of use for the Paramount Merchant Navy website and course enrollment.",
 };
 

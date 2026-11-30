@@ -48,7 +48,7 @@ export function Footer() {
             </p>
             <a
               href={CHECKOUT_URL}
-              className="inline-block rounded-full bg-gold px-5 py-2.5 text-xs font-bold text-navy transition hover:bg-gold-light"
+              className="btn-shimmer inline-block rounded-full bg-gold px-5 py-2.5 text-xs font-bold text-navy transition hover:bg-gold-light"
             >
               Book Free Profile Consultation
             </a>

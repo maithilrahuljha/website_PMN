@@ -14,7 +14,7 @@ export function EnrollButton({
   return (
     <a
       href={CHECKOUT_URL}
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-800 ${className}`}
+      className={`btn-shimmer inline-flex items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-800 ${className}`}
     >
       {label}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
