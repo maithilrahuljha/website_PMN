@@ -9,17 +9,11 @@
     "/updates": "updates/index.html",
     "/eligibility": "eligibility/index.html"
   },
-  "asset_count": 52,
+  "asset_count": 53,
   "warnings": [
+    "asset failed https://paramount-draft.vercel.app/manifest.json: HTTP Error 404: Not Found",
     "asset failed https://paramount-draft.vercel.app/site.webmanifest: HTTP Error 404: Not Found",
     "asset failed https://paramount-draft.vercel.app/sitemap.xml: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/robots.txt: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/OfficerBW.png: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/manifest.json: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/OfficerBW.png: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/OfficerBW.png: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/OfficerBW.png: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/OfficerBW.png: HTTP Error 404: Not Found",
-    "asset failed https://paramount-draft.vercel.app/OfficerBW.png: HTTP Error 404: Not Found"
+    "asset failed https://paramount-draft.vercel.app/robots.txt: HTTP Error 404: Not Found"
   ]
 }
