@@ -199,9 +199,17 @@ def extract_page_links(html: str, page_url: str) -> None:
                     if not entry:
                         continue
                     url_part = entry.split()[0]
-                    handle_reference(url_part, page_url, is_anchor=(tag.name == "a"))
+                    handle_reference(
+                        url_part,
+                        page_url,
+                        is_anchor=(tag.name in ("a", "link", "form")),
+                    )
             else:
-                handle_reference(value, page_url, is_anchor=(tag.name == "a"))
+                handle_reference(
+                    value,
+                    page_url,
+                    is_anchor=(tag.name in ("a", "link", "form")),
+                )
 
 
 def handle_reference(raw: str, ref: str, is_anchor: bool) -> None:
@@ -215,8 +223,19 @@ def handle_reference(raw: str, ref: str, is_anchor: bool) -> None:
     if looks_like_asset(parsed.path):
         queue_asset(norm, ref)
         return
-    # Extensionless: a page (nav links, canonical, og:url, form actions...).
-    queue_page(parsed.path)
+    # Extensionless: a page when referenced from a navigable tag
+    # (anchor, canonical link, form action). Meta content values are not routes.
+    if is_anchor:
+        queue_page(parsed.path)
+
+
+def encode_url(url: str) -> str:
+    """Percent-encode path segments (spaces etc.) while keeping existing escapes."""
+    parsed = urllib.parse.urlparse(url)
+    path = urllib.parse.quote(urllib.parse.unquote(parsed.path), safe="/%")
+    return urllib.parse.urlunparse(
+        (parsed.scheme, parsed.netloc, path, parsed.params, parsed.query, "")
+    )
 
 
 def download_one(url: str) -> tuple[str, bool, str]:
@@ -224,7 +243,7 @@ def download_one(url: str) -> tuple[str, bool, str]:
     if local.exists() and local.stat().st_size > 0:
         return url, True, "exists"
     try:
-        status, _ctype, body = http_get(url, tries=2)
+        status, _ctype, body = http_get(encode_url(url), tries=2)
         if status != 200 or not body:
             return url, False, f"HTTP {status}"
         local.parent.mkdir(parents=True, exist_ok=True)
