@@ -1,6 +1,9 @@
 name: Probe URLs
 
 on:
+  push:
+    paths:
+      - .github/workflows/probe.yml
   workflow_dispatch:
 
 jobs:
