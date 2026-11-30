@@ -1,4 +1,5 @@
-404 27709  https://paramount-draft.vercel.app/OfficerBW.png
-400 84  https://paramount-draft.vercel.app/_next/image?url=%2FOfficerBW.png&w=640&q=75
-200 4742  https://paramount-draft.vercel.app/company/Great%20Eastern.webp
-200 119384  https://paramount-draft.vercel.app/Officer_BW.png
+200 621472  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueBlack.otf
+200 609908  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueBold.otf
+200 618740  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueHeavy.otf
+200 260488  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueMedium.otf
+200 630408  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueRoman.otf
