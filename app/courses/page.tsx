@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import { CourseCard } from "@/components/CourseCard";
+import { EnrollButton } from "@/components/EnrollButton";
+import { COURSE_DETAILS, PROGRAMS } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "Courses",
+  description:
+    "DNS company sponsorship + IMU-CET, B.Sc. Nautical Science, Marine Engineering & GME, GP Rating pre-sea, sponsorship mastery drills, and all-India IMU-CET test series.",
+};
+
+export default function CoursesPage() {
+  return (
+    <>
+      <section className="border-b border-slate-200 bg-slate-50/60">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">
+            Maritime Training Programs
+          </p>
+          <h1 className="mt-2 max-w-2xl text-3xl font-black tracking-tight text-navy sm:text-5xl">
+            Courses We Offer
+          </h1>
+          <p className="mt-4 max-w-2xl text-slate-600">
+            From Class 10th GP Rating to Captain-level sponsorship preparation — every program is taught
+            by serving and former merchant navy officers.
+          </p>
+        </div>
+      </section>
+
+      {/* Program cards */}
+      <section>
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {PROGRAMS.map((program) => (
+              <CourseCard key={program.id} program={program} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Detailed tracks */}
+      <section className="section-rule bg-slate-50/60">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-black tracking-tight text-navy sm:text-3xl">
+            Detailed Program Roadmaps
+          </h2>
+
+          <div className="mt-8 space-y-6">
+            {COURSE_DETAILS.map((course) => (
+              <article
+                key={course.id}
+                className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <span className="rounded-full bg-navy px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gold">
+                      {course.badge}
+                    </span>
+                    <h3 className="mt-3 text-xl font-extrabold text-ink sm:text-2xl">{course.title}</h3>
+                    <p className="mt-1 text-sm font-semibold text-gold">{course.targetRole}</p>
+                  </div>
+                  <EnrollButton />
+                </div>
+
+                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600">
+                  {course.description}
+                </p>
+
+                <dl className="mt-5 grid gap-3 rounded-xl bg-slate-50 p-4 text-xs sm:grid-cols-3">
+                  <div>
+                    <dt className="font-bold text-ink">Duration</dt>
+                    <dd className="mt-0.5 text-slate-600">{course.duration}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-ink">Eligibility</dt>
+                    <dd className="mt-0.5 text-slate-600">{course.eligibility}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-ink">Mode</dt>
+                    <dd className="mt-0.5 text-slate-600">{course.mode}</dd>
+                  </div>
+                </dl>
+
+                <div className="mt-5 grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-widest text-slate-400">
+                      Key Highlights
+                    </h4>
+                    <ul className="mt-3 space-y-2 text-sm text-slate-700">
+                      {course.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="mt-0.5 shrink-0 text-gold" aria-hidden="true">
+                            <path d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span className="leading-snug">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-widest text-slate-400">
+                      Curriculum Snapshot
+                    </h4>
+                    <ul className="mt-3 space-y-2 text-sm text-slate-700">
+                      {course.curriculum.map((c) => (
+                        <li key={c} className="flex items-start gap-2">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="mt-0.5 shrink-0 text-gold" aria-hidden="true">
+                            <path d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span className="leading-snug">{c}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

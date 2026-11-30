@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — navy + gold, used sparingly for a calm, uncluttered look */
+  --color-navy: #0e2442;
+  --color-navy-800: #16355d;
+  --color-navy-600: #2a4a75;
+  --color-ink: #0e2038;
+  --color-slate-heading: #4a5d6e;
+  --color-gold: #c59b27;
+  --color-gold-light: #d8ab34;
+
+  --font-sans: var(--font-helvetica), "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #1e293b;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Restrained focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Thin, quiet section divider instead of heavy borders */
+.section-rule {
+  border-top: 1px solid #eef2f6;
+}
