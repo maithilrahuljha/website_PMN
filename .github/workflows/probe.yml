@@ -22,10 +22,11 @@ jobs:
         run: |
           : > probe-results.txt
           for u in \
-            "https://paramount-draft.vercel.app/OfficerBW.png" \
-            "https://paramount-draft.vercel.app/_next/image?url=%2FOfficerBW.png&w=640&q=75" \
-            "https://paramount-draft.vercel.app/company/Great%20Eastern.webp" \
-            "https://paramount-draft.vercel.app/Officer_BW.png"
+            "https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueBlack.otf" \
+            "https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueBold.otf" \
+            "https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueHeavy.otf" \
+            "https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueMedium.otf" \
+            "https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueRoman.otf"
           do
             code=$(curl -s -o /dev/null -w "%{http_code} %{size_download}" -L -A "Mozilla/5.0" "$u")
             echo "$code  $u" >> probe-results.txt
