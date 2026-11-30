@@ -1,5 +1,0 @@
-200 621472  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueBlack.otf
-200 609908  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueBold.otf
-200 618740  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueHeavy.otf
-200 260488  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueMedium.otf
-200 630408  https://paramount-draft.vercel.app/helvetica-neue-5/HelveticaNeueRoman.otf
