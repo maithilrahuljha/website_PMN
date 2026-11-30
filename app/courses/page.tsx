@@ -3,16 +3,39 @@ import { CourseCard } from "@/components/CourseCard";
 import { EnrollButton } from "@/components/EnrollButton";
 import { Reveal } from "@/components/Reveal";
 import { COURSE_DETAILS, PROGRAMS } from "@/lib/content";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Courses",
+  alternates: { canonical: "/courses" },
   description:
     "DNS company sponsorship + IMU-CET, B.Sc. Nautical Science, Marine Engineering & GME, GP Rating pre-sea, sponsorship mastery drills, and all-India IMU-CET test series.",
+};
+
+const courseLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Merchant Navy Courses",
+  itemListElement: COURSE_DETAILS.map((course, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Course",
+      name: course.title,
+      description: course.shortSummary,
+      url: `${SITE_URL}/courses`,
+      provider: { "@type": "EducationalOrganization", name: SITE_NAME, url: SITE_URL },
+    },
+  })),
 };
 
 export default function CoursesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseLd) }}
+      />
       <section className="border-b border-slate-200 bg-slate-50/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">
@@ -45,7 +68,7 @@ export default function CoursesPage() {
       <section className="section-rule bg-slate-50/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
           <Reveal>
-            <h2 className="text-2xl font-black tracking-tight text-navy sm:text-3xl">
+            <h2 className="accent-underline inline-block text-2xl font-black tracking-tight text-navy sm:text-3xl">
               Detailed Program Roadmaps
             </h2>
           </Reveal>

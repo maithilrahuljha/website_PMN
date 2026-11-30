@@ -72,6 +72,21 @@ export default function HomePage() {
             style={{ animationDelay: "200ms" }}
           >
             <div className="absolute inset-x-6 bottom-0 top-10 rounded-3xl bg-slate-100" aria-hidden="true" />
+            {/* Slowly rotating compass ring */}
+            <svg
+              className="spin-slow pointer-events-none absolute -right-8 -top-6 h-40 w-40 text-gold/30"
+              viewBox="0 0 200 200"
+              fill="none"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <circle cx="100" cy="100" r="90" strokeWidth="1.5" strokeDasharray="4 8" />
+              <circle cx="100" cy="100" r="70" strokeWidth="1" />
+              <path d="M100 20 L106 40 L100 36 L94 40 Z" fill="currentColor" stroke="none" />
+              <path d="M100 180 L94 160 L100 164 L106 160 Z" fill="currentColor" stroke="none" />
+              <path d="M20 100 L40 94 L36 100 L40 106 Z" fill="currentColor" stroke="none" />
+              <path d="M180 100 L160 106 L164 100 L160 94 Z" fill="currentColor" stroke="none" />
+            </svg>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/Officer_Hero.png"
@@ -125,7 +140,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Why Paramount</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+            <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
               We Prepare You For
             </h2>
             <p className="mt-3 text-slate-600">
@@ -148,7 +163,7 @@ export default function HomePage() {
       </section>
 
       {/* Stats band */}
-      <section className="bg-navy text-white" aria-label="Track record">
+      <section className="bg-navy bg-pan text-white" aria-label="Track record">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 100} className="text-center">
@@ -164,7 +179,7 @@ export default function HomePage() {
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Placement Results</p>
-              <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+              <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
                 Our Star Selections
               </h2>
             </div>
@@ -207,7 +222,7 @@ export default function HomePage() {
               <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">
                 Maritime Training Programs
               </p>
-              <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+              <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
                 Courses We Offer
               </h2>
             </div>
@@ -243,7 +258,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Our Philosophy</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+            <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
               We Don&apos;t Just Teach a Syllabus
             </h2>
             <blockquote className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -265,7 +280,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8 lg:py-24">
           <Reveal>
             <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Questions</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">FAQs</h2>
+            <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">FAQs</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
               Everything you need to know about eligibility, sponsorship, medical standards, and batches —
               answered by our maritime counselors.
@@ -284,7 +299,7 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-navy">
+      <section className="bg-navy bg-pan">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-14 text-center sm:px-6 lg:px-8">
           <Reveal>
             <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
@@ -295,7 +310,7 @@ export default function HomePage() {
               from day one.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-4">
-              <EnrollButton label="Enroll Now" className="bg-gold text-navy hover:bg-gold-light" />
+              <EnrollButton label="Enroll Now" className="btn-shimmer bg-gold text-navy hover:bg-gold-light" />
               <Link
                 href="/contact"
                 className="rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10"

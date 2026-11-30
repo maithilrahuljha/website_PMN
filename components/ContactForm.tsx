@@ -190,7 +190,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="w-full rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-800"
+        className="btn-shimmer w-full rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-800"
       >
         Continue on WhatsApp →
       </button>

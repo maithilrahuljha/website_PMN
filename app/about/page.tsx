@@ -6,6 +6,7 @@ import { CO_FOUNDERS, FOUNDER, LADDER, STATS } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about" },
   description:
     "Meet the founders and sailing officers behind Paramount Merchant Navy — 95% success rate, 1000+ cadets placed, and 8+ years of excellence in IMU-CET coaching.",
 };
@@ -31,7 +32,7 @@ export default function AboutPage() {
       <section>
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Our Goal</p>
-          <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+          <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
             The Ladder of Command
           </h2>
           <p className="mt-2 text-slate-600">To see you reach the peak.</p>
@@ -65,7 +66,7 @@ export default function AboutPage() {
           />
           <div>
             <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">Our Mission</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+            <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
               What We Believe In
             </h2>
             <blockquote className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -80,7 +81,7 @@ export default function AboutPage() {
       </section>
 
       {/* Stats */}
-      <section className="bg-navy text-white" aria-label="Track record">
+      <section className="bg-navy bg-pan text-white" aria-label="Track record">
         <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-4 py-12 sm:px-6 lg:px-8">
           {STATS.slice(0, 3).map((s, i) => (
             <Reveal key={s.label} delay={i * 100} className="text-center">
@@ -96,7 +97,7 @@ export default function AboutPage() {
           <p className="text-xs font-black uppercase tracking-[0.2em] text-gold">
             Leadership &amp; Mentorship
           </p>
-          <h2 className="mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
+          <h2 className="accent-underline mt-2 text-3xl font-black tracking-tight text-navy sm:text-4xl">
             Meet Our Co-Founders
           </h2>
           <p className="mt-3 max-w-2xl text-slate-600">

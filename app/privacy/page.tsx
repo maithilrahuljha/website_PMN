@@ -4,6 +4,7 @@ import { EMAIL, PHONE_DISPLAY } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
+  alternates: { canonical: "/privacy" },
   description:
     "How Paramount Merchant Navy handles your personal information, in line with India's Digital Personal Data Protection Act, 2023.",
 };
