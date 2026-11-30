@@ -1,0 +1,20 @@
+name: Probe URLs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        run: |
+          for u in \
+            "https://paramount-draft.vercel.app/OfficerBW.png" \
+            "https://paramount-draft.vercel.app/_next/image?url=%2FOfficerBW.png&w=640&q=75" \
+            "https://paramount-draft.vercel.app/company/Great%20Eastern.webp" \
+            "https://paramount-draft.vercel.app/Officer_BW.png"
+          do
+            code=$(curl -s -o /dev/null -w "%{http_code} %{size_download}" -L -A "Mozilla/5.0" "$u")
+            echo "$code  $u"
+          done
