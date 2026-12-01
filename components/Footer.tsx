@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ADDRESS,
-  CHECKOUT_URL,
   EMAIL,
   PHONE_DISPLAY,
   PHONE_HREF,
@@ -46,12 +45,12 @@ export function Footer() {
               India&apos;s top IMU-CET coaching institute providing comprehensive courses, computer-based mock
               test series, and personalized company sponsorship mentorship by Master Mariners.
             </p>
-            <a
-              href={CHECKOUT_URL}
+            <Link
+              href="/contact"
               className="btn-shimmer inline-block rounded-full bg-gold px-5 py-2.5 text-xs font-bold text-navy transition hover:bg-gold-light"
             >
               Book Free Profile Consultation
-            </a>
+            </Link>
           </div>
 
           <div>
