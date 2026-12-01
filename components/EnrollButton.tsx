@@ -4,13 +4,16 @@ import { CHECKOUT_URL } from "@/lib/site";
  * Course purchase CTA. Every purchase action on the site redirects to the
  * client's existing payment gateway (Razorpay) — no payment flow is built here.
  * `variant="gold"` uses the live site's gold-gradient button style.
+ * Counseling/consultation CTAs pass `href="/contact"` to reach the contact form.
  */
 export function EnrollButton({
   label = "Enroll Now",
+  href = CHECKOUT_URL,
   variant = "navy",
   className = "",
 }: {
   label?: string;
+  href?: string;
   variant?: "navy" | "gold";
   className?: string;
 }) {
@@ -20,7 +23,7 @@ export function EnrollButton({
       : "bg-navy text-white hover:bg-navy-800";
   return (
     <a
-      href={CHECKOUT_URL}
+      href={href}
       className={`btn-shimmer inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition ${variantClass} ${className}`}
     >
       {label}

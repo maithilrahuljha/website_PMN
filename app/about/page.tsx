@@ -145,7 +145,7 @@ export default function AboutPage() {
             <p className="text-sm font-semibold text-navy">
               Your Dream. Our Guidance. Your Journey to the Sea.
             </p>
-            <EnrollButton label="Book Free Counseling" />
+            <EnrollButton label="Book Free Counseling" href="/contact" />
           </div>
         </div>
       </section>
